@@ -1,9 +1,29 @@
 
 #include <iostream>
-#include <stack>
 #include <string>
 #include <clocale>
 using namespace std;
+
+struct Stack {
+    char data[1000];
+    int top = -1;
+};
+
+void push(Stack& st, char c) {
+    st.data[++st.top] = c;
+}
+
+void pop(Stack& st) {
+    st.top--;
+}
+
+char getTop(Stack st) {
+    return st.data[st.top];
+}
+
+bool isEmpty(Stack st) {
+    return st.top == -1;
+}
 
 int main() {
 
@@ -12,29 +32,25 @@ int main() {
     string s;
     cin >> s;
 
-    stack<char> st;
+    Stack st;
 
     for (int i = 0; i < s.length(); i++) {
 
-        // Если открывающая скобка
         if (s[i] == '(' || s[i] == '[' || s[i] == '{') {
-            st.push(s[i]);
+            push(st, s[i]);
         }
-
-        // Если закрывающая скобка
         else {
-            if (st.empty()) {
+            if (isEmpty(st)) {
                 cout << "Неправильно";
                 return 0;
             }
 
-            char top = st.top();
+            char last = getTop(st);
 
-            if ((s[i] == ')' && top == '(') ||
-                (s[i] == ']' && top == '[') ||
-                (s[i] == '}' && top == '{')) {
-
-                st.pop();
+            if ((s[i] == ')' && last == '(') ||
+                (s[i] == ']' && last == '[') ||
+                (s[i] == '}' && last == '{')) {
+                pop(st);
             }
             else {
                 cout << "Неправильно";
@@ -43,13 +59,10 @@ int main() {
         }
     }
 
-    // Проверяем, остались ли открытые скобки
-    if (st.empty()) {
+    if (isEmpty(st))
         cout << "Правильно";
-    }
-    else {
+    else
         cout << "Неправильно";
-    }
 
     return 0;
 }
