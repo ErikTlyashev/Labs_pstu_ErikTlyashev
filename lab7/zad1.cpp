@@ -1,7 +1,7 @@
 #include <iostream>  // Подключение библиотеки для ввода-вывода
 #include <cstring>   // Подключение библиотеки для работы со строками (strlen)
 #include <cstdlib>   // Подключение библиотеки для system()
-#include <clocale>
+#include <windows.h>
 using namespace std; // Использование стандартного пространства имен
 
 // Лабораторная работа №7.1, вариант 24. Перегрузка функций.
@@ -40,7 +40,8 @@ void removeEven(char s[]) {
 }
 
 int main() {                                 // Главная функция
-    setlocale(LC_ALL, "Russian");
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
     // а) массив целых чисел
     int a[100];                              // Массив
     int n;                                   // Длина массива

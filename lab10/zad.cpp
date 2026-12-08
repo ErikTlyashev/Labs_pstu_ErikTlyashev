@@ -1,74 +1,115 @@
-#include <iostream>  // Подключение библиотеки для ввода-вывода
-#include <cstring>   // Подключение библиотеки для работы со строками (strlen, strcpy)
-#include <cstdlib>   // Подключение библиотеки для system()
+
+#include <iostream>
+#include <cstring>
+#include <string>
 #include <clocale>
-using namespace std; // Использование стандартного пространства имен
 
-// Лабораторная работа №10, вариант 24
-// Сформировать динамический массив строк. Удалить из него K первых строк.
+using namespace std;
 
-// Формирование массива строк: n строк вводится с клавиатуры (слова без пробелов)
+// Формирование динамического массива строк
 char** makeArray(int n) {
-    char** arr = new char* [n];               // Массив указателей на строки
-    char buf[256];                           // Буфер для вводимой строки
-    for (int i = 0; i < n; i++) {            // Цикл по строкам
-        cin >> buf;                          // Ввод строки
-        arr[i] = new char[strlen(buf) + 1];  // Выделение памяти точно под строку
-        strcpy(arr[i], buf);                 // Копирование строки в динамическую память
+
+    char** arr = new char* [n];
+    string buf;
+
+    for (int i = 0; i < n; i++) {
+
+        getline(cin, buf);
+
+        arr[i] = new char[buf.length() + 1];
+
+        strcpy_s(arr[i], buf.length() + 1, buf.c_str());
     }
-    return arr;                              // Возврат указателя на массив
+
+    return arr;
 }
 
 // Печать массива строк
 void printArray(char** arr, int n) {
-    if (n == 0) { cout << "(массив пуст)" << endl; return; } // Пустой массив
-    for (int i = 0; i < n; i++)              // Цикл по строкам
+
+    if (n == 0) {
+        cout << "(массив пуст)" << endl;
+        return;
+    }
+
+    for (int i = 0; i < n; i++) {
         cout << i + 1 << ") " << arr[i] << endl;
+    }
 }
 
-// Удаление K первых строк: формируется новый массив из n-k указателей,
-// память под удаляемые строки и под старый массив освобождается
+// Удаление K первых строк
 char** removeFirst(char** arr, int& n, int k) {
-    if (k > n) k = n;                        // Нельзя удалить больше, чем есть
-    int m = n - k;                           // Длина нового массива
-    char** res = new char* [m > 0 ? m : 1];   // Новый массив указателей
-    for (int i = 0; i < k; i++)              // Удаляемые строки
-        delete[] arr[i];                     // Освобождение памяти строки
-    for (int i = k; i < n; i++)              // Оставшиеся строки
-        res[i - k] = arr[i];                 // Переносим указатели в новый массив
-    delete[] arr;                            // Освобождение старого массива указателей
-    n = m;                                   // Новая длина
-    return res;                              // Возврат нового массива
+
+    int m = n - k;
+
+    char** res = new char* [m];
+
+    for (int i = 0; i < k; i++) {
+        delete[] arr[i];
+    }
+
+    for (int i = k; i < n; i++) {
+        res[i - k] = arr[i];
+    }
+
+    delete[] arr;
+
+    n = m;
+
+    return res;
 }
 
-// Освобождение всего массива строк
+// Освобождение памяти
 void freeArray(char** arr, int n) {
-    for (int i = 0; i < n; i++)              // Цикл по строкам
-        delete[] arr[i];                     // Освобождение каждой строки
-    delete[] arr;                            // Освобождение массива указателей
+
+    for (int i = 0; i < n; i++) {
+        delete[] arr[i];
+    }
+
+    delete[] arr;
 }
 
-int main() {                                 // Главная функция
-        
+int main() {
 
     setlocale(LC_ALL, "Russian");
 
+    int n, k;
 
-    int n, k;                                // Число строк и число удаляемых строк
     cout << "Введите количество строк: ";
-    cin >> n;                                // Ввод размера
-    if (n < 1) { cout << "Недопустимое количество строк" << endl; return 1; }
-    cout << "Введите строки (" << n << " шт., без пробелов): ";
-    char** arr = makeArray(n);               // Формирование массива
+    cin >> n;
+
+    if (!cin || n < 1) {
+        cout << "Недопустимое количество строк!" << endl;
+        return 1;
+    }
+
+    // Убираем Enter после ввода числа
+    cin.ignore(1000, '\n');
+
+    cout << "Введите " << n << " строк:" << endl;
+
+    char** arr = makeArray(n);
+
     cout << "Введите K - сколько первых строк удалить: ";
-    cin >> k;                                // Ввод K
-    if (k < 0) { cout << "Недопустимое значение K" << endl; freeArray(arr, n); return 1; }
+    cin >> k;
+
+    if (!cin || k < 0 || k > n) {
+        cout << "Недопустимое значение K!" << endl;
+        freeArray(arr, n);
+        return 1;
+    }
 
     cout << "\nИсходный массив:" << endl;
-    printArray(arr, n);                      // Печать исходного массива
-    arr = removeFirst(arr, n, k);            // Удаление K первых строк
-    cout << "\nМассив после удаления " << k << " первых строк:" << endl;
-    printArray(arr, n);                      // Печать результата
-    freeArray(arr, n);                       // Освобождение памяти
-    return 0;                                // Возвращение значения 0
+    printArray(arr, n);
+
+    arr = removeFirst(arr, n, k);
+
+    cout << "\nМассив после удаления "
+        << k << " первых строк:" << endl;
+
+    printArray(arr, n);
+
+    freeArray(arr, n);
+
+    return 0;
 }
