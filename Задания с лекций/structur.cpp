@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <windows.h>
 
 using namespace std;
 
@@ -11,7 +12,10 @@ struct Apartment {
 };
 
 int main() {
-    setlocale(LC_ALL, "Russian");
+
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    
 
     Apartment v[3]; // Создание массива структур на 3 элемента
     for (int i = 0; i < 3; i++) // Поочерёдно заполняем каждую структуру
@@ -33,7 +37,7 @@ int main() {
     cin >> target_price; // Интересующая нас цена квартиры
     for (int i = 0; i < 3; i++)
     {
-        if (target_price == v[i].price) // Сравниваем интересующую цену с реальными ценами
+        if (target_price == v[i].price) // Сравниваем интересующую цену с реальными ценами2
         {
             cout << "Цена за квартиру: " << v[i].price << endl;
             cout << "Этаж: " << v[i].floor << endl;
