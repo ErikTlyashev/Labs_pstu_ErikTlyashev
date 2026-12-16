@@ -40,8 +40,8 @@ void removeEven(char s[]) {
 }
 
 int main() {                                 // Главная функция
-    SetConsoleCP(65001);
-    SetConsoleOutputCP(65001);
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
     // а) массив целых чисел
     int a[100];                              // Массив
     int n;                                   // Длина массива

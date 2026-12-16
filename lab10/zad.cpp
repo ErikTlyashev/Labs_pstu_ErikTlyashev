@@ -2,7 +2,7 @@
 #include <iostream>
 #include <cstring>
 #include <string>
-#include <clocale>
+#include <windows.h>
 
 using namespace std;
 
@@ -70,8 +70,11 @@ void freeArray(char** arr, int n) {
 }
 
 int main() {
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
 
-    setlocale(LC_ALL, "Russian");
+
+
 
     int n, k;
 
